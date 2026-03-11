@@ -1,8 +1,3 @@
-"""
-Smart Waste Classification - CNN Training Script
-Loads dataset from dataset/garbage, builds a CNN, trains for 10 epochs, saves model.
-"""
-
 import os
 import numpy as np
 import matplotlib.pyplot as plt
@@ -27,7 +22,7 @@ NUM_CLASSES = len(CLASS_NAMES)
 
 
 def load_dataset():
-    """Load images from dataset/garbage using image_dataset_from_directory."""
+    
     if not os.path.exists(DATA_DIR):
         raise FileNotFoundError(
             f"Dataset folder not found: {DATA_DIR}\n"
@@ -68,7 +63,7 @@ def load_dataset():
 
 def build_model():
     """
-    Build CNN for 6-class waste classification.
+    CNN for 6-class waste classification.
     Layers: Rescaling -> Conv2D -> MaxPooling2D (repeated) -> Flatten -> Dense -> Softmax.
     """
     model = keras.Sequential([
@@ -142,11 +137,11 @@ def main():
     print("Smart Waste Classification - Training")
     print("=" * 50)
 
-    # Load dataset (normalization is done inside the model via Rescaling layer)
+    
     train_ds, val_ds = load_dataset()
     print(f"Train batches: {len(train_ds)}, Validation batches: {len(val_ds)}")
 
-    # Build and train
+    
     model = build_model()
     model.summary()
 
@@ -156,11 +151,11 @@ def main():
         epochs=EPOCHS,
     )
 
-    # Save model
+    
     model.save(MODEL_SAVE_PATH)
     print(f"\nModel saved as {MODEL_SAVE_PATH}")
 
-    # Plot and save training curves
+    
     plot_history(history)
     print("Training complete.")
 
